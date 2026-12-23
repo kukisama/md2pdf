@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Add a dedicated Marketplace icon for Markdown-to-PDF export.
+
 ## 0.2.6
 
 - First public Windows x64 release of md2pdf / 原生MD转PDF.
