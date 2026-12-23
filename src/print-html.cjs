@@ -20,14 +20,19 @@ function within(root, file) {
   return relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }
 
-async function allowedFile(root, file) {
+async function allowedPath(root, file) {
   if (!local(root) || !local(file) || !within(root, file)) return;
   try {
     const [realRoot, realFile] = await Promise.all([realpath(root), realpath(file)]);
     if (!local(realFile) || !within(realRoot, realFile)) return;
     const info = await stat(realFile);
-    if (info.isFile() && info.size <= 32 * 1024 * 1024) return realFile;
+    return { file: realFile, info };
   } catch { /* Missing or inaccessible. */ }
+}
+
+async function allowedFile(root, file) {
+  const target = await allowedPath(root, file);
+  if (target?.info.isFile() && target.info.size <= 32 * 1024 * 1024) return target.file;
 }
 
 function documentFile(src, spec) {
@@ -68,7 +73,6 @@ async function prepareHtml(spec) {
   const images = new Map();
   let skipped = 0;
   let diagrams = 0;
-  let omittedLinks = 0;
   let omittedMedia = 0;
   let omittedImageVariants = 0;
   const root = spec.workspacePath || (spec.documentPath && path.dirname(spec.documentPath));
@@ -119,14 +123,13 @@ async function prepareHtml(spec) {
           const href = attr.value.trim();
           if (/^(?:#|https?:|mailto:)/i.test(href)) continue;
           const candidate = documentFile(href, spec);
-          const file = root && candidate && /\.(?:md|markdown|pdf|txt|png|jpe?g|gif|webp|svg)$/i.test(candidate) && await allowedFile(root, candidate);
-          if (file) {
-            const url = pathToFileURL(file);
+          const target = root && candidate && await allowedPath(root, candidate);
+          if (target) {
+            const url = pathToFileURL(target.file);
             url.hash = href.includes('#') ? href.slice(href.indexOf('#')) : '';
             attr.value = url.href;
           } else {
             node.attrs = node.attrs.filter(item => item !== attr);
-            omittedLinks++;
           }
         }
       }
@@ -203,7 +206,7 @@ async function prepareHtml(spec) {
     `<body class="vscode-body ${escape(className)}${spec.wordWrap === false ? '' : ' wordWrap'}"` +
     ` data-vscode-theme-kind="${escape(className)}" data-vscode-theme-id="${escape(spec.theme?.id ?? '')}"` +
     ` data-vscode-theme-name="${escape(spec.theme?.label ?? '')}"><main class="markdown-body">${serialize(body)}</main></body></html>`;
-  return { html, images, skipped, diagrams, omittedLinks, omittedMedia, omittedImageVariants };
+  return { html, images, skipped, diagrams, omittedMedia, omittedImageVariants };
 }
 
 module.exports = { origin, prepareHtml, assetTypes, allowedFile, documentFile };

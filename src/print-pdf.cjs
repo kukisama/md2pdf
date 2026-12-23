@@ -22,7 +22,7 @@ async function printPdf(spec, root) {
       [`${origin}/print.css`]: { file: path.join(__dirname, 'print.css'), type: 'text/css; charset=utf-8' }
     };
     const { styleUrls, unavailable, inlineStyle, linkStyle } = await prepareStyles(spec, job, resources);
-    const { html, images, skipped, diagrams, omittedLinks, omittedMedia, omittedImageVariants } = await prepareHtml({ ...spec, styleUrls, inlineStyle, linkStyle });
+    const { html, images, skipped, diagrams, omittedMedia, omittedImageVariants } = await prepareHtml({ ...spec, styleUrls, inlineStyle, linkStyle });
     await writeFile(document, html);
     for (const [route, asset] of images) resources[origin + route] = asset;
     const required = [`${origin}/print.css`, ...styleUrls];
@@ -49,7 +49,6 @@ async function printPdf(spec, root) {
     if (skipped + broken) warnings.push(`${skipped + broken} 张图片未嵌入（远程、缺失或不支持）`);
     if (omittedImageVariants) warnings.push(`${omittedImageVariants} 个响应式图片候选未嵌入（远程、缺失或不支持）`);
     if (unavailable.size) warnings.push(`${unavailable.size} 项样式资源未嵌入（远程、缺失或不支持）`);
-    if (omittedLinks) warnings.push(`${omittedLinks} 个链接仅保留文字（缺失、越界或不支持）`);
     if (omittedMedia) warnings.push(`${omittedMedia} 项交互或媒体元素不适用于静态 PDF`);
     if (diagrams && !renderer) warnings.push(`${spec.mermaid?.reason ?? '无法读取官方内置 Mermaid 预览脚本'}，${diagrams} 个图块以源码保留`);
     if (failedDiagrams) warnings.push(`${failedDiagrams} 个 Mermaid 图块未能渲染，已保留源码`);

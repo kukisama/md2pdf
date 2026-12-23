@@ -128,7 +128,7 @@ async function run() {
   const corruptResult = await api.exportDocument(corrupt, save('图片异常.pdf'));
   assert.match(corruptResult.warnings.join(''), /^1 张图片未嵌入/);
 
-  for (const [name, warnings] of [['公开样例指南', []], ['双图表回归', ['1 个链接仅保留文字（缺失、越界或不支持）']]]) {
+  for (const [name, warnings] of [['公开样例指南', []], ['双图表回归', []]]) {
     const fixture = path.join(project, 'test', 'fixtures', `${name}.md`);
     const sourceBefore = await readFile(fixture);
     const sample = await vscode.workspace.openTextDocument(vscode.Uri.file(fixture));
@@ -196,7 +196,7 @@ async function run() {
   const safety = await api.exportDocument(await vscode.workspace.openTextDocument(securityInput), save('资源安全边界.pdf'));
   assert.deepEqual(safety.warnings, [
     '2 张图片未嵌入（远程、缺失或不支持）', '1 项样式资源未嵌入（远程、缺失或不支持）',
-    '1 个链接仅保留文字（缺失、越界或不支持）', '1 项交互或媒体元素不适用于静态 PDF'
+    '1 项交互或媒体元素不适用于静态 PDF'
   ]);
   await vscode.commands.executeCommand('markdownPreviewPdf.mermaidDiagnostics');
   await writeFile(path.join(out, 'expectations.json'), JSON.stringify({ code, inline, url, cell }));

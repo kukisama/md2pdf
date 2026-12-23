@@ -145,8 +145,12 @@ def main():
         for marker in ("公开样例指南", "选择整理方式", "夏日书目", "library import --draft", "回退方案"):
             assert marker in text, marker
         assert all(page.get_pixmap().width > 0 for page in pdf)
-        assert any(link.get("file", "").endswith("%E9%99%84%E5%BD%95.txt") for page in pdf for link in page.get_links())
-        print(f"公开样例指南.pdf: {len(pdf)} pages; standalone fixture and local link verified")
+        links = [link for page in pdf for link in page.get_links()]
+        local_targets = [Path(__file__).parent / "fixtures" / "fidelity" / name for name in ("附录.txt", "preview.css", "")]
+        actual_targets = {canonical_file_uri(pdf.xref_get_key(link["xref"], "A/URI")[1])
+                          for link in links if pdf.xref_get_key(link["xref"], "A/S")[1] == "/URI"}
+        assert all(canonical_file_uri(target.resolve().as_uri()) in actual_targets for target in local_targets), actual_targets
+        print(f"公开样例指南.pdf: {len(pdf)} pages; local text, CSS and directory links verified")
     with fitz.open(output / "双图表回归.pdf") as pdf:
         text = "\n".join(page.get_text() for page in pdf)
         assert "flowchart LR" not in text and "sequenceDiagram" not in text

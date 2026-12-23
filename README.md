@@ -28,7 +28,7 @@ Export Markdown to PDF from the source editor or the built-in Markdown Preview i
 - **Print layout.** The PDF uses the active VS Code theme, preview font settings, built-in styles, and supported local `markdown.styles`. Paper width and page breaks can differ from the scrolling preview. Long lines wrap without discarding text; table headers repeat across pages.
 - **Math and diagrams.** Math uses VS Code's built-in math support. Mermaid diagrams use the built-in Mermaid renderer and are exported as static vector graphics, without preview controls. If a Mermaid block cannot be rendered, the extension retains its source and reports a warning.
 - **Images.** Supported local images must resolve inside the document's workspace folder, or inside its parent folder when opened outside a workspace. Supported embedded images are also included. Remote, missing, out-of-scope, or unreadable images are replaced with a labeled placeholder.
-- **Links and scripts.** HTTP(S), `mailto:`, same-document anchors and supported in-scope local file links are retained. Local links require access to the target on the viewing machine and a PDF reader that allows them. Export does not fetch remote resources, run document or third-party scripts, or reproduce interactive media. Unsupported or missing resources are reported.
+- **Links and scripts.** HTTP(S), `mailto:`, same-document anchors and existing in-scope local paths are retained as links, regardless of the local target's file type. Local links require access to the target on the viewing machine and a PDF reader that allows them. Missing, out-of-scope or unsafe link targets become plain text without an embedding warning because links are not embedded resources. Export does not fetch remote resources, run document or third-party scripts, or reproduce interactive media; failures involving content expected to be embedded or rendered are reported.
 
 ### Troubleshooting
 
@@ -71,7 +71,7 @@ Run `npm run test:vscode` in an isolated VS Code profile, or pass a package path
 - **打印版式。** PDF 沿用当前 VS Code 主题、预览字体设置、内置样式和受支持的本地 `markdown.styles`。纸张宽度与分页可能和滚动预览不同；长行折行但不截断文本，跨页表格重复表头。
 - **公式与图表。** 公式使用 VS Code 内置的数学支持。Mermaid 由内置 Mermaid 渲染器绘制，输出为静态矢量图，不包含预览中的缩放控件。单个图块无法渲染时保留其源码，并在导出时提示。
 - **图片。** 支持文档所在工作区内可解析的本地图片；工作区外单独打开文件时，范围限于源文件所在目录及其子目录。支持的内嵌图片也会保留。远程、缺失、越界或不可读取的图片会用文字占位。
-- **链接与脚本。** 保留 HTTP(S)、`mailto:`、同文档锚点和受支持的范围内本地文件链接。文件链接需要阅读端能访问目标，且 PDF 阅读器允许打开。导出不抓取远程资源，不运行文档脚本或第三方预览脚本，不复刻交互媒体；不支持或缺失的资源会提示。
+- **链接与脚本。** 保留 HTTP(S)、`mailto:`、同文档锚点和范围内实际存在的本地路径链接，不限制本地目标的文件类型。文件链接需要阅读端能访问目标，且 PDF 阅读器允许打开。缺失、越界或不安全的链接目标会静默变为普通文字；链接并非内嵌资源，因此不会产生“未嵌入”提示。导出不抓取远程资源，不运行文档脚本或第三方预览脚本，不复刻交互媒体；仅对本应内嵌或渲染的内容报告失败。
 
 ### 常见问题
 
