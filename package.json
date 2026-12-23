@@ -1,0 +1,113 @@
+{
+  "name": "native-md2pdf",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "0.2.6",
+  "publisher": "KukisamaTeam",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "https://github.com/kukisama/md2pdf.git" },
+  "bugs": { "url": "https://github.com/kukisama/md2pdf/issues" },
+  "homepage": "https://github.com/kukisama/md2pdf",
+  "keywords": ["md2pdf", "markdown", "pdf", "markdown to pdf", "markdown preview", "offline", "mermaid", "原生MD转PDF"],
+  "engines": {
+    "vscode": "^1.143.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "extensionDependencies": [
+    "vscode.markdown-language-features"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./src/extension.cjs",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownPreviewPdf.export",
+        "category": "Markdown",
+        "title": "导出为 PDF…",
+        "icon": {
+          "light": "media/export-pdf-light.svg",
+          "dark": "media/export-pdf-dark.svg"
+        }
+      },
+      {
+        "command": "markdownPreviewPdf.mermaidDiagnostics",
+        "category": "Markdown",
+        "title": "检查 Mermaid 导出环境"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownPreviewPdf.export",
+          "when": "editorLangId == markdown || activeCustomEditorId == vscode.markdown.preview.editor || activeWebviewPanelId == 'markdown.preview'",
+          "group": "navigation@90"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "markdownPreviewPdf.export",
+          "when": "webviewId == 'vscode.markdown.preview.editor' || webviewId == 'markdown.preview'",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "markdownPreviewPdf.export",
+          "when": "!explorerResourceIsFolder && resourceScheme == file && resourceExtname =~ /^\\.(md|markdown|mdown|mkd|mkdn|mdwn)$/i",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "md2pdf",
+      "properties": {
+        "markdownPreviewPdf.paper": {
+          "type": "string",
+          "enum": [
+            "A4",
+            "Letter"
+          ],
+          "default": "A4",
+          "scope": "resource",
+          "description": "PDF 纸张尺寸。"
+        },
+        "markdownPreviewPdf.landscape": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "横向导出，适合列数较多的表格。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "test:vscode": "node test/run-vscode.cjs",
+    "package:win": "vsce package --target win32-x64 --out dist/",
+    "vscode:prepublish": "node scripts/prepare-runtime.cjs"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1",
+    "parse-srcset": "1.0.2",
+    "parse5": "8.1.1",
+    "postcss": "8.5.35",
+    "postcss-value-parser": "4.2.0"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "playwright-core": "1.66.0"
+  }
+}

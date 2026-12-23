@@ -1,0 +1,100 @@
+@layer vscode-default {
+  body { color: var(--vscode-editor-foreground); }
+  a, a code { color: var(--vscode-textLink-foreground); }
+  code {
+    color: var(--vscode-textPreformat-foreground);
+    background: var(--vscode-textPreformat-background);
+    padding: 1px 3px;
+    border-radius: 4px;
+  }
+  pre code { padding: 0; }
+  blockquote { background: var(--vscode-textBlockQuote-background); border-color: var(--vscode-textBlockQuote-border); }
+}
+
+:root {
+  color-scheme: light;
+  --vscode-editor-foreground: #24292f;
+  --vscode-editor-background: #fff;
+  --vscode-textCodeBlock-background: #f5f6f8;
+  --vscode-textPreformat-foreground: #606060;
+  --vscode-textPreformat-background: #ececec;
+  --vscode-textLink-foreground: #005fb8;
+  --vscode-textBlockQuote-background: #f6f8fa;
+  --vscode-textBlockQuote-border: #b6c0cd;
+  --vscode-widget-border: #d9dce1;
+  --vscode-textLink-activeForeground: #005fb8;
+  --vscode-charts-foreground: #202020;
+  --vscode-chart-line: #236b8e;
+  --vscode-editorWidget-background: #fafafd;
+  --vscode-editorWidget-border: #e4e5e6;
+  --vscode-font-family: var(--markdown-font-family, 'Segoe WPC', 'Segoe UI', system-ui, sans-serif);
+  --vscode-font-size: var(--markdown-font-size, 14px);
+}
+
+:root[data-pdf-dark] {
+  color-scheme: dark;
+  --vscode-editor-foreground: #cccccc;
+  --vscode-editor-background: #1f1f1f;
+  --vscode-textCodeBlock-background: #282828;
+  --vscode-textPreformat-foreground: #cccccc;
+  --vscode-textPreformat-background: #323232;
+  --vscode-textBlockQuote-background: #222222;
+  --vscode-textBlockQuote-border: #444444;
+  --vscode-widget-border: #454545;
+  --vscode-textLink-foreground: #4daafc;
+  --vscode-textLink-activeForeground: #4daafc;
+}
+
+@media print {
+  html, body.vscode-body {
+    padding: 0;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html { background-color: var(--vscode-editor-background); }
+
+  body.vscode-body .markdown-body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-body p, .markdown-body li, .markdown-body blockquote { orphans: 2; widows: 2; }
+  .markdown-body :is(h1, h2, h3, h4, h5, h6) { break-after: avoid-page; break-inside: avoid-page; }
+
+  .markdown-body pre,
+  .markdown-body pre code,
+  .markdown-body pre code span {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  .markdown-body pre {
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: none;
+    overflow: visible !important;
+    position: static;
+    break-inside: auto;
+    tab-size: 4;
+  }
+
+  /* VS Code uses inline-block here on screen, which is not splittable on paper. */
+  .markdown-body pre code { display: block; }
+  .markdown-body :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; box-decoration-break: clone; }
+  .markdown-body table { max-width: 100%; white-space: normal; }
+  .markdown-body table.pdf-wide-table { width: 100%; table-layout: fixed; }
+  .markdown-body table :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+  .markdown-body thead { display: table-header-group; }
+  .markdown-body tbody tr { break-inside: avoid-page; }
+  .markdown-body :is(img, svg) { max-width: 100% !important; }
+  .markdown-body :is(img, svg):not([height]) { height: auto; }
+  .markdown-body img { max-height: var(--pdf-image-height); object-fit: contain; break-inside: avoid-page; }
+  .markdown-body .pdf-missing-image { color: var(--vscode-editor-foreground); }
+  .markdown-body .mermaid { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .markdown-body .pdf-mermaid-image { display: block; margin: 1em auto; break-inside: avoid-page; }
+  .markdown-body .pdf-mermaid-image > svg { display: block; margin: auto; max-height: var(--pdf-image-height); }
+}

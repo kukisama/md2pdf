@@ -1,0 +1,12 @@
+test/**
+test-output/**
+scripts/**
+native/**
+dist/**
+vendor/electron/**
+**/*.d.ts
+**/*.map
+.vscode-test/**
+.editorconfig
+.gitattributes
+.gitignore

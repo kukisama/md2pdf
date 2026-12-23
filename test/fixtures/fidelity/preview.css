@@ -1,0 +1,9 @@
+@import "./theme-fixture.css";
+
+.fidelity-css {
+  padding: 8px 10px 8px 48px;
+  background-image: url("./图 片.svg");
+  background-repeat: no-repeat;
+  background-size: 38px 20px;
+  background-position: left center;
+}

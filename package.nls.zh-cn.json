@@ -1,0 +1,4 @@
+{
+  "extension.displayName": "原生MD转PDF",
+  "extension.description": "离线将 VS Code 原生 Markdown 预览导出为 PDF，不替换预览。适用于 Windows x64。"
+}

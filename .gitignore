@@ -1,0 +1,7 @@
+/dist/
+/vendor/
+/native/bin/
+/node_modules/
+/native/obj/
+/.vscode-test/
+/test-output/
